@@ -1,0 +1,16 @@
+{% extends 'membres/base.html' %}
+{% block title %}Supprimer - AssocManager{% endblock %}
+{% block page_title %}Confirmer la suppression{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <div class="row justify-content-center"><div class="col-lg-6">
+        <div class="card-custom" style="text-align: center; padding: 48px;">
+            <i class="bi bi-exclamation-triangle-fill" style="font-size: 3rem; color: #ef4444; margin-bottom: 20px;"></i>
+            <h4 style="font-weight: 800; margin-bottom: 12px;">Confirmer la suppression</h4>
+            <p style="color: var(--text-muted); margin-bottom: 32px;">Supprimer définitivement <strong style="color: var(--text-light);">{{ membre }}</strong> ?</p>
+            <form method="post">{% csrf_token %}<div class="d-flex gap-2 justify-content-center"><button type="submit" class="btn btn-danger-custom" style="padding: 10px 24px;"><i class="bi bi-trash me-1"></i> Supprimer</button><a href="{% url 'detail_membre' membre.pk %}" class="btn btn-outline-light-custom" style="padding: 10px 24px;">Annuler</a></div></form>
+        </div>
+    </div></div>
+</div>
+{% endblock %}

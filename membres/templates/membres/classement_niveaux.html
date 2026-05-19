@@ -1,0 +1,22 @@
+{% extends 'membres/base.html' %}
+{% block title %}Classement - AssocManager{% endblock %}
+{% block page_title %}Classement par Niveau{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <div class="row g-4">
+        {% for niveau, membres in groupes.items %}
+        <div class="col-12">
+            <div class="card-custom">
+                <div class="card-header-custom"><h6><i class="bi bi-mortarboard-fill me-2" style="color: var(--accent);"></i>{{ niveau }} <span class="badge-custom badge-actif ms-2">{{ membres|length }}</span></h6></div>
+                <div class="card-body-custom p-0">
+                    <div class="table-responsive-custom"><table class="table-custom"><thead><tr><th>Nom complet</th><th>Téléphone</th><th>Email</th><th>Fonction</th><th>Ancienneté</th></tr></thead><tbody>{% for m in membres %}<tr><td><a href="{% url 'detail_membre' m.pk %}" style="color: var(--text-light); text-decoration: none; font-weight: 600;">{{ m.prenom }} {{ m.nom }}</a></td><td style="color: var(--text-muted); font-size: 0.85rem;">{{ m.telephone|default:"—" }}</td><td style="color: var(--text-muted); font-size: 0.85rem;">{{ m.email|default:"—" }}</td><td style="color: var(--accent); font-size: 0.8rem; font-weight: 600;">{{ m.fonction.titre_poste|default:"—" }}</td><td style="color: var(--info); font-size: 0.85rem; font-weight: 600;">{{ m.anciennete }} an(s)</td></tr>{% endfor %}</tbody></table></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12"><div class="empty-state"><i class="bi bi-mortarboard d-block"></i><p>Aucun classement disponible</p></div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

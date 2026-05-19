@@ -1,0 +1,51 @@
+{% extends 'membres/base.html' %}
+{% block title %}Membres - AssocManager{% endblock %}
+{% block page_title %}Liste des Membres{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <div class="form-clean mb-4">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-lg-5 col-md-6"><label class="form-label">Rechercher</label>{{ form.recherche }}</div>
+            <div class="col-lg-3 col-md-6"><label class="form-label">Fonction</label>{{ form.fonction }}</div>
+            <div class="col-lg-2 col-md-4"><label class="form-label">Niveau</label>{{ form.niveau }}</div>
+            <div class="col-lg-2 col-md-8 d-flex gap-2 align-items-end">
+                <button type="submit" class="btn btn-accent flex-grow-1"><i class="bi bi-search me-1"></i> Filtrer</button>
+                <a href="{% url 'liste_membres' %}" class="btn btn-outline-light-custom" title="Réinitialiser"><i class="bi bi-arrow-counterclockwise"></i></a>
+            </div>
+        </form>
+    </div>
+
+    <div class="card-custom">
+        <div class="card-header-custom">
+            <span style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;"><strong style="color: var(--text-dark);">{{ total_resultats }}</strong> Résultat(s)</span>
+            <a href="{% url 'ajouter_membre' %}" class="btn btn-accent btn-sm"><i class="bi bi-plus-lg me-1"></i> Nouveau</a>
+        </div>
+        <div class="card-body-custom p-0">
+            <div class="table-responsive-custom">
+                <table class="table-custom">
+                    <thead><tr><th>Membre</th><th>Contact</th><th>Fonction</th><th>Ancienneté</th><th>Statut</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        {% for membre in membres %}
+                        <tr>
+                            <td><div class="member-row"><div class="avatar-sm">{{ membre.prenom.0 }}{{ membre.nom.0 }}</div><div><div style="font-weight: 600;">{{ membre.prenom }} {{ membre.nom }}</div><div style="font-size: 0.75rem; color: var(--text-muted);">{{ membre.niveau_scolarite }}</div></div></div></td>
+                            <td><div style="font-size: 0.85rem;">{{ membre.telephone|default:"—" }}</div><div style="font-size: 0.75rem; color: var(--text-muted);">{{ membre.email|default:"—" }}</div></td>
+                            <td><span style="color: var(--primary); font-weight: 600; font-size: 0.85rem;">{{ membre.fonction.titre_poste|default:"—" }}</span></td>
+                            <td><span style="font-size: 0.85rem; font-weight: 600; color: var(--accent);">{{ membre.anciennete }} an(s)</span></td>
+                            <td>{% if membre.actif %}<span class="badge-custom badge-actif">Actif</span>{% else %}<span class="badge-custom badge-inactif">Inactif</span>{% endif %}</td>
+                            <td><div class="d-flex gap-1">
+                                <a href="{% url 'detail_membre' membre.pk %}" class="btn btn-info-custom btn-sm"><i class="bi bi-eye"></i></a>
+                                <a href="{% url 'modifier_membre' membre.pk %}" class="btn btn-outline-light-custom btn-sm"><i class="bi bi-pencil"></i></a>
+                                {% if membre.actif %}<a href="{% url 'archiver_membre' membre.pk %}" class="btn btn-outline-light-custom btn-sm" onclick="return confirm('Archiver ?')"><i class="bi bi-archive"></i></a>{% else %}<a href="{% url 'reactiver_membre' membre.pk %}" class="btn btn-info-custom btn-sm"><i class="bi bi-arrow-counterclockwise"></i></a>{% endif %}
+                            </div></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6"><div class="empty-state"><i class="bi bi-person-x d-block"></i><p>Aucun membre trouvé</p></div></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

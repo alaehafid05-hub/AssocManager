@@ -1,0 +1,17 @@
+{% extends 'membres/base.html' %}
+{% block title %}Fonctions - AssocManager{% endblock %}
+{% block page_title %}Gestion des Fonctions{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <span style="color: var(--text-muted); font-size: 0.85rem;"><strong style="color: var(--text-light);">{{ fonctions.count }}</strong> fonction(s)</span>
+        <a href="{% url 'ajouter_fonction' %}" class="btn btn-accent btn-sm"><i class="bi bi-plus-lg me-1"></i> Nouvelle fonction</a>
+    </div>
+    <div class="card-custom">
+        <div class="card-body-custom p-0">
+            <div class="table-responsive-custom"><table class="table-custom"><thead><tr><th>Titre du poste</th><th>Responsabilité</th><th>Membres</th><th>Actions</th></tr></thead><tbody>{% for fonction in fonctions %}<tr><td style="font-weight: 600;">{{ fonction.titre_poste }}</td><td style="color: var(--text-muted); font-size: 0.85rem;">{{ fonction.responsabilite|default:"—"|truncatechars:80 }}</td><td><span class="badge-custom badge-actif">{{ fonction.nb_membres }}</span></td><td><div class="d-flex gap-1"><a href="{% url 'modifier_fonction' fonction.pk %}" class="btn btn-outline-light-custom btn-sm"><i class="bi bi-pencil"></i></a><a href="{% url 'supprimer_fonction' fonction.pk %}" class="btn btn-danger-custom btn-sm"><i class="bi bi-trash"></i></a></div></td></tr>{% empty %}<tr><td colspan="4"><div class="empty-state"><i class="bi bi-briefcase d-block"></i><p>Aucune fonction</p></div></td></tr>{% endfor %}</tbody></table></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

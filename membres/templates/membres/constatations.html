@@ -1,0 +1,56 @@
+{% extends 'membres/base.html' %}
+{% block title %}Constatations - AssocManager{% endblock %}
+{% block page_title %}Mur de l'Association{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <!-- Formulaire d'ajout en haut -->
+    <div class="card-custom mb-4">
+        <div class="card-body-custom">
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-flex gap-3 align-items-start">
+                    <div class="avatar-sm flex-shrink-0">{{ request.user.username.0|upper }}</div>
+                    <div class="flex-grow-1">
+                        {{ form.texte }}
+                    </div>
+                    <button type="submit" class="btn btn-accent flex-shrink-0"><i class="bi bi-send-fill me-1"></i> Publier</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Liste des constatations -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            {% for con in constatations %}
+            <div class="card-custom mb-3">
+                <div class="card-body-custom">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-sm">{{ con.auteur.username.0|upper }}</div>
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-dark);">{{ con.auteur.username }}</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">{{ con.date_creation|date:"d M Y, H:i" }}</div>
+                            </div>
+                        </div>
+                        {% if request.user == con.auteur or request.user.is_staff %}
+                        <div class="d-flex gap-1">
+                            <a href="{% url 'modifier_constatation' con.pk %}" class="btn btn-outline-light-custom btn-sm"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'supprimer_constatation' con.pk %}" class="btn btn-danger-custom btn-sm"><i class="bi bi-trash"></i></a>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <p style="margin-bottom: 0; line-height: 1.6; color: var(--text-main);">{{ com.texte|linebreaksbr }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="bi bi-chat-square-text d-block"></i>
+                <p>Aucune constatation pour le moment. Soyez le premier à poster !</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %} 

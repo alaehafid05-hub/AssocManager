@@ -1,0 +1,52 @@
+{% extends 'membres/base.html' %}
+{% block title %}{{ membre }} - AssocManager{% endblock %}
+{% block page_title %}Fiche de {{ membre }}{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <div class="detail-header d-flex align-items-center gap-4 flex-wrap">
+        <div class="detail-avatar">{{ membre.prenom.0 }}{{ membre.nom.0 }}</div>
+        <div class="flex-grow-1">
+            <h3 class="mb-1" style="font-weight: 700; margin:0;">{{ membre.prenom }} {{ membre.nom }}</h3>
+            <p class="mb-2" style="color: rgba(255,255,255,0.8); font-weight: 600; margin:0;">{{ membre.fonction.titre_poste|default:"Aucune fonction" }}</p>
+            <div class="d-flex gap-3 flex-wrap mt-2">
+                {% if membre.actif %}<span class="badge-custom" style="background: rgba(255,255,255,0.2); color: #fff;">Actif</span>{% else %}<span class="badge-custom" style="background: rgba(255,255,255,0.2); color: #fecaca;">Inactif</span>{% endif %}
+                <span style="color: rgba(255,255,255,0.7); font-size: 0.85rem;"><i class="bi bi-calendar3 me-1"></i> Inscrit le {{ membre.date_inscription|date:"d M Y" }}</span>
+                <span style="color: rgba(255,255,255,0.9); font-size: 0.85rem; font-weight: 600;"><i class="bi bi-clock me-1"></i> {{ membre.anciennete_detaillee }}</span>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'modifier_membre' membre.pk %}" class="btn" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3);"><i class="bi bi-pencil me-1"></i> Modifier</a>
+            {% if membre.actif %}<a href="{% url 'archiver_membre' membre.pk %}" class="btn" style="background: rgba(255,255,255,0.1); color: white;" onclick="return confirm('Archiver ?')"><i class="bi bi-archive me-1"></i> Archiver</a>{% else %}<a href="{% url 'reactiver_membre' membre.pk %}" class="btn" style="background: rgba(255,255,255,0.2); color: white;"><i class="bi bi-arrow-counterclockwise me-1"></i> Réactiver</a>{% endif %}
+            <a href="{% url 'supprimer_membre' membre.pk %}" class="btn" style="background: rgba(239, 68, 68, 0.3); color: #fecaca;"><i class="bi bi-trash me-1"></i></a>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card-custom">
+                <div class="card-header-custom"><h6><i class="bi bi-person-vcard me-2" style="color: var(--primary);"></i>Informations</h6></div>
+                <div class="card-body-custom">
+                    <div class="row g-3">
+                        <div class="col-6"><div style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 700;">Nom Complet</div><div style="font-weight: 600; font-size: 1.1rem;">{{ membre.prenom }} {{ membre.nom }}</div></div>
+                        <div class="col-6"><div style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 700;">Niveau</div><div style="font-weight: 600; font-size: 1.1rem;">{{ membre.niveau_scolarite }}</div></div>
+                        <div class="col-6"><div style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 700;">Téléphone</div><div style="font-weight: 600; color: var(--primary);">{{ membre.telephone|default:"Non renseigné" }}</div></div>
+                        <div class="col-6"><div style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 700;">Email</div><div style="font-weight: 600; color: var(--primary);">{{ membre.email|default:"Non renseigné" }}</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card-custom">
+                <div class="card-header-custom"><h6><i class="bi bi-cash-stack me-2" style="color: var(--success);"></i>Cotisations ({{ cotisations.count }})</h6><a href="{% url 'ajouter_cotisation' %}" class="btn btn-accent btn-sm"><i class="bi bi-plus-lg me-1"></i> Ajouter</a></div>
+                <div class="card-body-custom p-0">
+                    {% if cotisations %}
+                    <div class="table-responsive-custom"><table class="table-custom"><thead><tr><th>Année</th><th>Montant</th><th>Statut</th></tr></thead><tbody>{% for cot in cotisations %}<tr><td style="font-weight: 700;">{{ cot.annee }}</td><td style="font-weight: 600;">{{ cot.montant }} DH</td><td>{% if cot.statut_paiement == 'Payé' %}<span class="badge-custom badge-paye">Payé</span>{% elif cot.statut_paiement == 'En attente' %}<span class="badge-custom badge-en-attente">En attente</span>{% elif cot.statut_paiement == 'En retard' %}<span class="badge-custom badge-en-retard">En retard</span>{% else %}<span class="badge-custom badge-exempte">Exempté</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+                    {% else %}<div class="empty-state p-4"><i class="bi bi-cash-coin d-block"></i><p>Aucune cotisation</p></div>{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="{% url 'liste_membres' %}" class="btn btn-outline-light-custom btn-sm"><i class="bi bi-arrow-left me-1"></i> Retour à la liste</a>
+</div>
+{% endblock %}
